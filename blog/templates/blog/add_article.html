@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+
+{% block main %}
+
+<div class="container pb-5">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">
+            {% if 'update' in request.path %}
+            Update Cinema
+            {% else %}
+            ADD Cinema
+        {% endif %}</button>
+    </form>
+</div>
+
+
+{%  endblock main %}

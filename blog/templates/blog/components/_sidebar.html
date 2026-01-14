@@ -1,0 +1,11 @@
+<div class="list-group">
+    <a href="{% url 'index' %}"
+       class="a list-group-item list-group-item-action bg-dark text-light border-info"
+       aria-current="true">
+        All Categories
+    </a>
+    {% for category in categories %}
+    <a href="{% url 'category' category.pk  %}"
+       class="a list-group-item list-group-item-action bg-dark text-light border-info">{{ category.title }}</a>
+    {% endfor %}
+</div>

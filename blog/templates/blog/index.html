@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+
+{% block main %}
+<div class="container pt-5 pb-5">
+    <div class="d-flex  justify-content-between">
+        <div class="col-3 pt-5 pb-5">
+        {% include 'blog/components/_sidebar.html' %}
+        {% include 'blog/components/_sort.html' %}
+        </div>
+
+        <div class="col-8">
+            <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="4000">
+                        <img class="d-block w-100" style="border-radius: 15px; height: 450px; object-fit: cover;"
+                             src="https://images.stopgame.ru/news/2020/06/29/cqpjpl6.jpg">
+                    </div>
+
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img class="d-block w-100" style="border-radius: 15px; height: 450px; object-fit: cover;"
+                             src="https://pic.uma.media/cwebp/pic/cardimage/5c/6e/5c6e9a3aec4385a86a1790295a9c9f9c.jpg?size=1828&quality=95">
+                    </div>
+
+                    <div class="carousel-item" data-bs-interval="4000">
+                        <img class="d-block w-100" style="border-radius: 15px; height: 450px; object-fit: cover;"
+                             src="https://video.kinoafisha.info/news/8342292_618786110092.jpeg">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval"
+                        data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval"
+                        data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="row row-cols-1 row-cols-md-2 g-4 mt-5">
+                {% for article in articles %}
+                {% include 'blog/components/_cards.html' %}
+
+
+                {% endfor %}
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+{% endblock main %}

@@ -1,0 +1,20 @@
+<div class="col mb-5">
+    <div class="card border-info">
+        <div class="card-header d-flex justify-content-between bg-dark text-white">
+            <div>{{ article.category }}</div>
+            <div>{{ article.views }}</div>
+        </div>
+        <a href="{% url 'article' article.pk %}">
+            <img src="{{ article.get_photo }}" class="card-img-top" alt="...">
+        </a>
+        <div class="card-body bg-secondary text-white">
+            <h5 class="card-title">{{ article.title }}</h5>
+            <p class="card-text">{{ article.text|truncatewords:25 }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between  bg-dark text-white">
+            <div>{{ article.created_time }}</div>
+            <div>{{ article.rating }}</div>
+
+        </div>
+    </div>
+</div>

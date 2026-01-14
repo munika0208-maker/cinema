@@ -1,0 +1,16 @@
+{% load blog_tags %}
+
+<div class="col-3 ">
+            <div class="list-group pt-5">
+                <a href="{% url 'index' %}"
+                   class="a list-group-item list-group-item-action bg-dark text-light border-info"
+                   aria-current="true">
+                    Filter
+                </a>
+                {% blog_sorters as sorters %}
+                {% for key, value in sorters.items %}
+                <a href="{?sort={{key}}"
+                   class="a list-group-item list-group-item-action bg-dark text-light border-info">{{ category.title }}</a>
+                {% endfor %}
+            </div>
+        </div>

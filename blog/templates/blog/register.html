@@ -1,0 +1,40 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'blog/css/register.css' %}">
+
+<div class="ring">
+    <i style="--clr:#00ff0a;"></i>
+    <i style="--clr:#ff0057;"></i>
+    <i style="--clr:#fffd44;"></i>
+
+    <div class="register">
+        <h2>Register</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="inputBx">
+                {{ register_form.username }}
+            </div>
+
+            <div class="inputBx">
+                {{ register_form.email }}
+            </div>
+
+            <div class="inputBx">
+                {{ register_form.password1 }}
+            </div>
+
+            <div class="inputBx">
+                {{ register_form.password2 }}
+            </div>
+
+            <div class="inputBx">
+                <input type="submit" value="Sign up">
+            </div>
+        </form>
+
+        <div class="links">
+            <a href="{% url 'user_login' %}">Already have account?</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+.block_main{
+background-image: url("../img/blue.jpg");
+background-size: cover;
+}
+
+.a {
+  width: 260px;
+  height: 55px;
+  background: #3498db;
+  color: white;
+  transition: all 0.4s ease;
+}
+
+.a:hover {
+  background: #2ecc71;
+  transform: scale(1.05);
+}
+
+

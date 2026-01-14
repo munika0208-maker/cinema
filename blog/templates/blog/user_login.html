@@ -1,0 +1,31 @@
+{% load static %}
+
+<!--ring div starts here-->
+<link rel="stylesheet" href="{% static 'blog/css/login.css' %}">
+<div class="ring">
+    <i style="--clr:#00ff0a;"></i>
+    <i style="--clr:#ff0057;"></i>
+    <i style="--clr:#fffd44;"></i>
+    <div class="login">
+        <h2>Login</h2>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="inputBx">
+                <div class="form-group">
+                    {{ login_form.username }}
+                </div>
+            </div>
+            <div class="inputBx">
+                <div class="form-group">
+                    {{ login_form.password }}
+                </div>
+            </div>
+        </form>
+        <div class="links">
+            <a href="#">Forget Password</a>
+            <a href="#">Signup</a>
+        </div>
+    </div>
+</div>
+<!--ring div ends here-->
